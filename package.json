@@ -8,6 +8,7 @@
     "scripts": {
         "serve": "node --openssl-legacy-provider ./node_modules/.bin/vue-cli-service serve",
         "build": "node --openssl-legacy-provider ./node_modules/.bin/vue-cli-service build",
+        "build:offline": "cross-env VUE_APP_OFFLINE=true npm run build -- --dest dist-offline --skip-plugins pwa",
         "lint": "vue-cli-service lint",
         "build:deploy": "npm i --no-save prerender-spa-plugin && cross-env DEPLOY=true npm run build",
         "test": "vue-cli-service lint --nofix",

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta
+            http-equiv="Content-Security-Policy"
+            content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; img-src data:; font-src data:; base-uri 'none'; form-action 'none'"
+        />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Vanity-ETH | Ethereum vanity address generator</title>
+        <% for (const file of htmlWebpackPlugin.files.css) { %>
+        <style><%= compilation.assets[file].source() %></style>
+        <% } %>
+    </head>
+    <body>
+        <div id="app"></div>
+        <% for (const file of htmlWebpackPlugin.files.js) { %>
+        <script><%= compilation.assets[file].source() %></script>
+        <% } %>
+    </body>
+</html>
