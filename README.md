@@ -78,7 +78,7 @@ The keystore file is 100% compatible with MyEtherWallet, MetaMask, Mist, and get
 ## Build Vanity-ETH from source
 
 A GitHub Action is in charge of building and deploying Vanity-ETH to GitHub pages automatically 🤖, but you can make
-your own build from source if you want (you will need Node.js 16)
+your own build from source if you want (you will need Node.js 24)
 
 ```sh
 git clone https://github.com/bokub/vanity-eth
@@ -86,6 +86,8 @@ cd vanity-eth
 npm i
 npm run build
 ```
+
+For a standalone offline build, run `npm run build:offline` and open `dist-offline/download/vanity-eth.html` in your browser.
 
 ## Tips
 

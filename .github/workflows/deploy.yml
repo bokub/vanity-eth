@@ -33,10 +33,8 @@ jobs:
             - run: npm ci
             - run: npm run build:deploy
             - run: echo "vanity-eth.com" > dist/CNAME
-            - run: npx serve dist &
-            - run: sudo snap install monolith
-            - run: mkdir monolith
-            - run: monolith http://localhost:3000 -o monolith/vanity-eth.html
+            - run: npm run build:offline
+            - run: node --test tests/offline.js
             - uses: JamesIves/github-pages-deploy-action@v4.4.1
               with:
                   branch: production
@@ -46,6 +44,6 @@ jobs:
             - uses: JamesIves/github-pages-deploy-action@v4.4.1
               with:
                   branch: offline
-                  folder: monolith
+                  folder: dist-offline/download
                   clean: true
                   single-commit: true
